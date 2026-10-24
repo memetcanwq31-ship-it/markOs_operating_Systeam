@@ -42,6 +42,33 @@ Bu proje henüz erken geliştirme aşamasındadır. Amaç, güvenli ve sürdür�
 
 Katkı yapmak isterseniz, önce proje mimarisini ve geliştirme hedeflerini inceleyin. Paylaşım, iyileştirme ve hata raporları memnuniyetle kabul edilir.
 
+# Açiklama 
+> MarkOs Android Asistan
+> MarkOs Android Terminal
+> MarkOs Android VPN
+> MarkOs Android Browser
+> MarkOs Programlama dili MKU
+> MarkOs Derleyici MCII
+> MarkOs Veritabani MarkOsVimSQL
+> MarkOs İşletim Sistemi
+> MarkOs Emilator Terminal
+> MarkOs Asistan
+> MarkOs VPN
+> MarkOs Browser
+> Zafiyet Tarama Araclari
+> Şifre Kirma Araclari
+> Osint Ve Kuresel Tehtid Araclari
+> Analiz Motorlari
+> Saldiri Araclari
+> Exploitler
+> Trojanlar
+> MarkOs Sniffer Aracim.
+> Vb. Araclar (1509 Tool)
+
+<p>Bu Projemizi Gelistirecez Ve Tüm Araclarimizk Eğer Bir Gün Microsoft ile Anlasma Sağlarsak 5 Milyar Dolar'a Microsoft'a Bu Projemizi Satacaz işallah</p>
+
+**işletim sistemi çalismalari Devam ediyor Yogun Denetim Ve Derleme işlemleri Ve Sonuclari Bekleniyor**
+
 ## Telif Hakkı
 
 © 2026 MarkOS
