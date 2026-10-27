@@ -65,7 +65,7 @@ Katkı yapmak isterseniz, önce proje mimarisini ve geliştirme hedeflerini ince
 > MarkOs Sniffer Aracim.
 > Vb. Araclar (1509 Tool)
 
-<p>Bu Projemizi Gelistirecez Ve Tüm Araclarimizk Eğer Bir Gün Microsoft ile Anlasma Sağlarsak 5 Milyar Dolar'a Microsoft'a Bu Projemizi Satacaz işallah</p>
+<p>Türkiyenin Yerli Ve Özel işletim sistemi MarkOs 0.2 Sürümü Daha Yeni Sürüm olmasina Rağmen 122 Tool's Barindiriyor.</p>
 
 **işletim sistemi çalismalari Devam ediyor Yogun Denetim Ve Derleme işlemleri Ve Sonuclari Bekleniyor**
 
