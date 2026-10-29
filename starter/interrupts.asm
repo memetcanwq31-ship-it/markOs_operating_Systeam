@@ -27,14 +27,6 @@ irq%1:
     jmp irq_common
 %endmacro
 
-%macro IRQ_WITH_ERR 1
-global irq%1
-irq%1:
-    push dword %1
-    jmp irq_common
-%endmacro
-
-; Timer and keyboard IRQs
 IRQ 0
 IRQ 1
 IRQ 2
@@ -54,7 +46,7 @@ IRQ 15
 
 irq_common:
     pusha
-    mov ax, ds
+    mov eax, ds
     push eax
     mov ax, 0x10
     mov ds, ax
@@ -73,7 +65,7 @@ irq_common:
     add esp, 8
     mov al, 0x20
     out 0x20, al
-    cmp dword [esp+4], 8
+    cmp byte [esp+4], 8
     jl .done
     out 0xA0, al
 .done:

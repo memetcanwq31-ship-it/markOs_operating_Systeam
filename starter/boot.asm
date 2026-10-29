@@ -17,7 +17,7 @@ start:
     mov si, msg_boot
     call print16
 
-    ; Load kernel sectors from disk: LBA sector 2 -> 0x1000
+    ; load kernel from disk to 0x1000
     mov ah, 0x02
     mov al, 16
     mov ch, 0x00
@@ -61,7 +61,7 @@ protected_mode:
     mov ss, ax
     mov esp, 0x90000
 
-    ; Copy kernel from physical 0x1000 to 0x100000
+    ; copy kernel to 1MB
     cld
     mov esi, 0x1000
     mov edi, 0x100000

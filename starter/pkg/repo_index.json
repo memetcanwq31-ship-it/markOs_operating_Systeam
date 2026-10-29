@@ -1,0 +1,19 @@
+{
+  "updated_at": "2026-10-29T00:00:00Z",
+  "packages": [
+    {
+      "name": "markos-core",
+      "version": "2026.0.1",
+      "description": "MarkOS core package",
+      "source_url": "https://github.com/memetcanwq31-ship-it/markOs_operating_Systeam/releases/download/v2026.0.1/markos-core.tar.gz",
+      "checksum": "REPLACE_WITH_REAL_SHA256"
+    },
+    {
+      "name": "markos-shell",
+      "version": "2026.0.1",
+      "description": "MarkOS shell package",
+      "source_url": "https://github.com/memetcanwq31-ship-it/markOs_operating_Systeam/releases/download/v2026.0.1/markos-shell.tar.gz",
+      "checksum": "REPLACE_WITH_REAL_SHA256"
+    }
+  ]
+}

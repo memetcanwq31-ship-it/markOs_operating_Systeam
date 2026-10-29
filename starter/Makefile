@@ -4,7 +4,7 @@ LD = ld
 OBJCOPY = objcopy
 QEMU = qemu-system-i386
 
-CFLAGS = -m32 -ffreestanding -fno-pie -fno-stack-protector -O2 -Wall -Wextra
+CFLAGS = -m32 -ffreestanding -fno-pie -fno-stack-protector -O2 -Wall -Wextra -I. -Winvalid-pch
 LDFLAGS = -m elf_i386 -T linker.ld -nostdlib -nodefaultlibs
 
 all: os.img
