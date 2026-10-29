@@ -1,74 +1,76 @@
-# MarkOS
+# MarkOS TR
 
-MarkOS, tamamen kendi ekosistemini kurmaya odaklanan, özgür ve halka açık bir işletim sistemi projesidir. Amaç, Linux tabanlı bağımlılıklardan sıyrılan, kendi çekirdeği, kullanıcı alanı, paket sistemi ve dağıtım modeli olan bir sistem kurmaktır.
+MarkOS TR, Linux bağımlılığı olmayan, tamamen açık kaynak, özgür ve bağımsız bir işletim sistemi ekosistemidir.
 
-Bu proje, öğretici ve geliştirme odaklı olarak oluşturulmuştur. Hedef, temel bootloader, çekirdek, init sistemleri ve güvenli kullanıcı alanı katmanlarını adım adım inşa etmektir.
+Amaç:
+- Windows/Pardus benzeri kullanıcı deneyimi
+- Linux’a bağımlı olmadan kendi çekirdeğini kurmak
+- kendi paket sistemi ve güvenlik modeli oluşturmak
+- Türkiye için Türkçe, yerli ve güvenli bir işletim sistemi ekosistemi sunmak
 
-## Amaç
+Bu proje, yerli ve özgür bir işletim sistemi fikrini hayata geçirmek için tasarlanmıştır. İçerik, bootloader, çekirdek, dosya sistemi, paket yönetimi, kullanıcı arayüzü, güvenlik ve güncelleme katmanlarını kapsar.
 
-- Linux'a bağımlı olmayan özgür bir dağıtım hedefi
-- Kendi çekirdeği ve temel sistem bileşenleri
-- C, C++, Assembly ve özgün araç zinciri kullanarak düşük seviyeli geliştirme
-- Güvenlik odaklı, doğrulanabilir, modüler yapı
-- Açık kaynak ve topluluk katkısına açık bir geliştirme modeli
+Temel ilkeler:
+- açık kaynak
+- özgür yazılım
+- tamamen bağımsız mimari
+- Linux, BSD veya Windows API’ye bağlı değil
+- C + Assembly ile düşük seviye temel
+- GitHub tabanlı signed paket sistemi
+- Türkiye odaklı Türkçe kullanıcı deneyimi
 
-## Proje Yapısı
+## Hedefler
 
-- bootloader/ : Sistem önyükleme mantığı
-- kernel/ : Çekirdek ve temel sistem bileşenleri
-- userspace/ : Uygulama ve servis katmanı
-- pkg/ : Paket sistemi ve sürüm yönetimi
-- installer/ : Kurulum ve dağıtım aracı
-- docs/ : Mimari, tasarım ve kullanım belgeleri
-- ci/ : Build ve test otomasyonu
+- kendi çekirdeği ve temel sistem katmanları
+- kendi dosya sistemi yapısı
+- kullanıcı dostu shell ve uygulama ortamı
+- güvenli ve imzalı paket yönetimi
+- GitHub release tabanlı dağıtım modeli
+- güvenli kurulum ve güncelleme akışı
+- yerli ve Türkçe kullanıcı deneyimi
 
-## Geliştirme yaklaşımı
+## Temel yapı
 
-- C/C++ ile düşük seviyeli sistem kodu
-- Gerekli durumlarda Assembly kullanımı
-- QEMU ve test ortamı ile doğrulama
-- Modüler ve taşınabilir kod yapısı
-- Açık kaynak lisans altında topluluk katkısı
+- boot/ : bootloader ve önyükleme katmanı
+- kernel/ : çekirdek, GDT/IDT/PIC, bellek ve süreç yönetimi
+- fs/ : dosya sistemi ve veri taşıma katmanı
+- userspace/ : shell, uygulamalar, dosya yöneticisi ve araçlar
+- desktop/ : masaüstü ortamı, tema ve kullanıcı arayüzü
+- pkg/ : .pkg paket sistemi ve signed repo yönetimi
+- security/ : imza doğrulama, izinler ve güvenlik
+- installer/ : live ISO ve kurulum akışı
+- docs/ : mimari, ölçeklenebilirlik ve kullanım bilgileri
 
-## Lisans
+## Paket sistemi
 
-Bu proje GNU Genel Kamu Lisansı (GPL) v3 altında lisanslanmıştır. Tam metin için LICENSE dosyasına bakınız.
+Proje, tek paket formatı olarak `.pkg` kullanır.
+
+Neden `.pkg`?
+- `mkg` veya benzeri kısa adlar, üretim ve açıklık açısından daha az net ve daha az profesyonel görünür.
+- `.pkg` daha anlaşılır, standart ve daha sürdürülebilir bir format sağlar.
+
+Paket sisteminin temel özellikleri:
+- signed manifest
+- SHA256 checksum
+- GitHub release tabanlı indirme
+- install / remove / update / rollback
+- güvenli repo cache ve doğrulama
+
+## Hızlı kullanım
+
+```bash
+cd pkg
+python3 package_manager.py list --repo memetcanwq31-ship-it/markOs_operating_Systeam --tag v2026.0.1
+python3 package_manager.py install --repo memetcanwq31-ship-it/markOs_operating_Systeam --tag v2026.0.1 --asset markos-core.pkg --root ./rootfs
+python3 package_manager.py verify --manifest ./manifest.json --signature ./manifest.sign --key ./repo_key.pem
+```
 
 ## Not
 
-Bu proje henüz erken geliştirme aşamasındadır. Amaç, güvenli ve sürdürülebilir bir işletim sistemi altyapısını adım adım kurmaktır.
+Bu proje, üretim seviyesine yakın bir ekosistem tasarımını hedefler. Ama henüz çekirdek ve kullanıcı alanı katmanları tamamen üretime hazır değildir. Bu repo, temel tasarımı, üretim planını ve paket ekosistemini oluşturur.
 
-## Katkı
+MarkOS TR, Kali Linux’a inat değil; Kali Linux gibi araç odaklı değil, kendi özgür ve bağımsız ekosistemini kurmaya odaklıdır.
 
-Katkı yapmak isterseniz, önce proje mimarisini ve geliştirme hedeflerini inceleyin. Paylaşım, iyileştirme ve hata raporları memnuniyetle kabul edilir.
+## Lisans
 
-# Açiklama 
-> MarkOs Android Asistan
-> MarkOs Android Terminal
-> MarkOs Android VPN
-> MarkOs Android Browser
-> MarkOs Programlama dili MKU
-> MarkOs Derleyici MCII
-> MarkOs Veritabani MarkOsVimSQL
-> MarkOs İşletim Sistemi
-> MarkOs Emilator Terminal
-> MarkOs Asistan
-> MarkOs VPN
-> MarkOs Browser
-> Zafiyet Tarama Araclari
-> Şifre Kirma Araclari
-> Osint Ve Kuresel Tehtid Araclari
-> Analiz Motorlari
-> Saldiri Araclari
-> Exploitler
-> Trojanlar
-> MarkOs Sniffer Aracim.
-> Vb. Araclar (1509 Tool)
-
-<p>Türkiyenin Yerli Ve Özel işletim sistemi MarkOs 0.2 Sürümü Daha Yeni Sürüm olmasina Rağmen 122 Tool's Barindiriyor.</p>
-
-**işletim sistemi çalismalari Devam ediyor Yogun Denetim Ve Derleme işlemleri Ve Sonuclari Bekleniyor**
-
-## Telif Hakkı
-
-© 2026 MarkOS
+GPL-3.0 ile lisanslanmıştır. Daha fazla bilgi için LICENSE dosyasına bakınız.
