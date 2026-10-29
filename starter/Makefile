@@ -1,0 +1,35 @@
+AS = nasm
+CC = gcc
+LD = ld
+OBJCOPY = objcopy
+QEMU = qemu-system-i386
+
+CFLAGS = -m32 -ffreestanding -fno-pie -fno-stack-protector -O2 -Wall -Wextra
+LDFLAGS = -m elf_i386 -T linker.ld -nostdlib -nodefaultlibs
+
+all: os.img
+
+boot.bin: boot.asm
+	$(AS) -f bin -o $@ $<
+
+entry.o: entry.asm
+	$(AS) -f elf32 -o $@ $<
+
+kernel.o: kernel.c
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+kernel.elf: entry.o kernel.o
+	$(LD) $(LDFLAGS) -o $@ $^
+
+kernel.bin: kernel.elf
+	$(OBJCOPY) -O binary $< $@
+
+os.img: boot.bin kernel.bin
+	@cat boot.bin > os.img
+	@dd if=kernel.bin of=os.img bs=512 seek=1 conv=notrunc status=none
+
+run: os.img
+	$(QEMU) -drive format=raw,file=os.img
+
+clean:
+	rm -f *.bin *.o *.elf os.img
