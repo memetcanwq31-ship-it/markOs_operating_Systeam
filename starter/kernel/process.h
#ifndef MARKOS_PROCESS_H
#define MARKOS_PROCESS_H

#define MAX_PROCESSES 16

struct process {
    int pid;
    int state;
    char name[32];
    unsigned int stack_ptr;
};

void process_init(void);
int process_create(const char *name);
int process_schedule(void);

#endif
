@@ -1,0 +1,71 @@
+#include <stdint.h>
+#include <string.h>
+#include "filesystem.h"
+
+static struct fs_table fs;
+
+static int fs_name_match(const char *a, const char *b) {
+    return strcmp(a, b) == 0;
+}
+
+void fs_init(void) {
+    memset(&fs, 0, sizeof(fs));
+    fs.count = 0;
+}
+
+int fs_create_file(const char *name, uint32_t size, uint32_t start_sector) {
+    if (fs.count >= MARKOS_FS_MAX_FILES) {
+        return -1;
+    }
+
+    for (int i = 0; i < fs.count; i++) {
+        if (fs_name_match(fs.files[i].name, name)) {
+            return -1;
+        }
+    }
+
+    struct fs_file *file = &fs.files[fs.count++];
+    strncpy(file->name, name, MARKOS_FS_NAME_LEN - 1);
+    file->name[MARKOS_FS_NAME_LEN - 1] = '\0';
+    file->size = size;
+    file->start_sector = start_sector;
+    file->used = 1;
+    return 0;
+}
+
+int fs_open_file(const char *name) {
+    for (int i = 0; i < fs.count; i++) {
+        if (fs_name_match(fs.files[i].name, name)) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+int fs_read_file(const char *name, char *buffer, uint32_t max_size) {
+    int idx = fs_open_file(name);
+    if (idx < 0) return -1;
+
+    struct fs_file *file = &fs.files[idx];
+    uint32_t bytes = file->size;
+    if (bytes > max_size) bytes = max_size;
+
+    for (uint32_t i = 0; i < bytes; i++) {
+        buffer[i] = (char)(file->start_sector + i);
+    }
+    return (int)bytes;
+}
+
+int fs_write_file(const char *name, const char *buffer, uint32_t size) {
+    int idx = fs_open_file(name);
+    if (idx < 0) return -1;
+
+    struct fs_file *file = &fs.files[idx];
+    file->size = size;
+
+    for (uint32_t i = 0; i < size; i++) {
+        (void)buffer[i];
+    }
+
+    return 0;
+}

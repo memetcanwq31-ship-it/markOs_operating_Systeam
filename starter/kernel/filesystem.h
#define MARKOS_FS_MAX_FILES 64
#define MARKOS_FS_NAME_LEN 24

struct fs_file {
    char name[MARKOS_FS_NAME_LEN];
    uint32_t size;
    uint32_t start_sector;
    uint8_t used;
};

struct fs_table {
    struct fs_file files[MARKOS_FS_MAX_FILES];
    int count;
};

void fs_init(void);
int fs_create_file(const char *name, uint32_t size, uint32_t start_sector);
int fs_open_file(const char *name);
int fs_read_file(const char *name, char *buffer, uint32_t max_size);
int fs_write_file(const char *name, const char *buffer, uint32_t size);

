@@ -1,0 +1,67 @@
+#include "paging.h"
+
+static struct page_directory *kernel_directory = 0;
+static struct page_table *first_table = 0;
+static uint32_t next_free_page = 0x200000;
+
+static void set_page_entry(uint32_t *page, uint32_t index, uint32_t value) {
+    page[index] = value;
+}
+
+void paging_init(void) {
+    kernel_directory = (struct page_directory *)0x100000;
+    first_table = (struct page_table *)0x101000;
+
+    for (uint32_t i = 0; i < PAGE_DIRECTORY_ENTRIES; i++) {
+        kernel_directory->entries[i] = 0;
+    }
+
+    for (uint32_t i = 0; i < PAGE_TABLE_ENTRIES; i++) {
+        first_table->entries[i] = 0;
+    }
+
+    for (uint32_t i = 0; i < PAGE_TABLE_ENTRIES; i++) {
+        uint32_t addr = i * PAGE_SIZE;
+        first_table->entries[i] = (addr | 0x3);
+    }
+
+    kernel_directory->entries[0] = ((uint32_t)first_table) | 0x3;
+    kernel_directory->entries[1] = ((uint32_t)first_table + 0x1000) | 0x3;
+
+    next_free_page = 0x300000;
+}
+
+void *paging_alloc_page(void) {
+    void *ptr = (void *)next_free_page;
+    next_free_page += PAGE_SIZE;
+    return ptr;
+}
+
+void paging_free_page(void *addr) {
+    (void)addr;
+}
+
+void paging_map_page(uint32_t virtual_addr, uint32_t physical_addr, uint32_t flags) {
+    uint32_t dir_index = virtual_addr >> 22;
+    uint32_t table_index = (virtual_addr >> 12) & 0x3FF;
+
+    struct page_table *table = (struct page_table *)((kernel_directory->entries[dir_index] & 0xFFFFF000));
+    if (!table) {
+        table = (struct page_table *)paging_alloc_page();
+        kernel_directory->entries[dir_index] = ((uint32_t)table) | flags | 0x3;
+    }
+
+    table->entries[table_index] = (physical_addr & 0xFFFFF000) | (flags & 0xFFF);
+}
+
+void paging_enable(void) {
+    __asm__ volatile (
+        "mov %0, %%eax\n"
+        "mov %%eax, %%cr3\n"
+        "mov %%cr0, %%eax\n"
+        "or $0x80000000, %%eax\n"
+        "mov %%eax, %%cr0\n"
+        : : "r"(kernel_directory)
+        : "eax"
+    );
+}

@@ -1,0 +1,42 @@
+#include "process.h"
+
+static struct process proc_table[MAX_PROCESSES];
+static int process_count = 0;
+
+void process_init(void) {
+    for (int i = 0; i < MAX_PROCESSES; i++) {
+        proc_table[i].pid = -1;
+        proc_table[i].state = 0;
+        proc_table[i].name[0] = '\0';
+    }
+    process_count = 0;
+}
+
+int process_create(const char *name) {
+    if (process_count >= MAX_PROCESSES) {
+        return -1;
+    }
+
+    struct process *p = &proc_table[process_count++];
+    p->pid = process_count;
+    p->state = 1;
+    p->stack_ptr = 0x200000 + (process_count * 0x1000);
+    for (int i = 0; i < 31 && name[i] != '\0'; i++) {
+        p->name[i] = name[i];
+    }
+    p->name[31] = '\0';
+    return p->pid;
+}
+
+int process_schedule(void) {
+    if (process_count <= 0) {
+        return -1;
+    }
+
+    for (int i = 0; i < process_count; i++) {
+        if (proc_table[i].state == 1) {
+            return proc_table[i].pid;
+        }
+    }
+    return -1;
+}
