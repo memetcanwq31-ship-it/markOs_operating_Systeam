@@ -1,0 +1,14 @@
+{
+  "package": "markos-demo-tool",
+  "version": "2026.0.1",
+  "channel": "stable",
+  "description": "Demo package for MarkOS GitHub package flow",
+  "repository": "https://github.com/memetcanwq31-ship-it/markOs_operating_Systeam",
+  "release": {
+    "tag": "v2026.0.1",
+    "asset": "markos-demo-tool.tar.gz"
+  },
+  "checksum": {
+    "sha256": "REPLACE_WITH_REAL_SHA256"
+  }
+}

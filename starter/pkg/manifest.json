@@ -1,0 +1,20 @@
+{
+  "name": "markos-demo-tool",
+  "version": "2026.0.1",
+  "description": "MarkOS demo package downloaded from GitHub",
+  "arch": "x86_64",
+  "source": {
+    "type": "github-release",
+    "owner": "memetcanwq31-ship-it",
+    "repo": "markOs_operating_Systeam",
+    "tag": "v2026.0.1",
+    "asset": "markos-demo-tool.tar.gz"
+  },
+  "install": {
+    "root": "./rootfs",
+    "target": "usr/bin"
+  },
+  "checksum": {
+    "sha256": "REPLACE_WITH_REAL_SHA256"
+  }
+}
