@@ -1,15 +1,10 @@
-# MarkOS Starter
+# MarkOS 2026.0.1
 
-MarkOS 2026.0.1
+MarkOS, Linux bağımlılığı olmayan, tamamen açık kaynak ve C + Assembly tabanlı canlı geliştirme prototipidir.
 
-Bu klasör, Linux bağımlılığı olmayan, tamamen açık kaynak ve C + Assembly tabanlı canlı bir başlangıç çekirdeği prototipi sunar.
+## Durum
 
-Amaç:
-- Bootloader ve kernel ayrımı
-- C tabanlı çekirdek mantığı
-- Assembly ile düşük seviye sistem girişleri
-- QEMU ile test edilebilir canlı geliştirme ortamı
-- Gelecekte GDT, IDT, paging, keyboard, filesystem, shell ve kullanıcı modu için temel altyapı
+Bu sürüm, canlı kernel prototipi olarak hazırlanmıştır. Bootloader, GDT/IDT, PIC, klavye sürücüsü ve temel shell arayüzü sunar.
 
 ## Hızlı başlangıç
 
@@ -19,20 +14,22 @@ make
 make run
 ```
 
-## Sürüm
+## Özellikler
 
-- 2026.0.1
-- Durum: canlı geliştirme başlangıcı
+- 16-bit MBR bootloader
+- 32-bit kernel giriş noktası
+- VGA text mode çıktı
+- Global Descriptor Table (GDT)
+- Interrupt Descriptor Table (IDT)
+- PIC remap
+- klavye giriş desteği
+- temel komut tabanlı shell
+- QEMU ile test edilebilir disk imajı
 
-## Yapı
+## Sonraki adım
 
-- `boot.asm` : 16-bit MBR bootloader
-- `entry.asm` : 32-bit kernel giriş noktası
-- `kernel.c` : temel VGA çekirdek ekranı
-- `linker.ld` : ELF bağlantı dosyası
-- `Makefile` : derleme ve çalıştırma
-- `VERSION` : sürüm numarası
-
-## Not
-
-Bu prototip, MarkOS’un gerçek üretim çekirdeği değildir; fakat canlı geliştirme için temel, test edilebilir ve genişletilebilir bir iskelet sağlar.
+- paging
+- filesystem
+- user mode
+- package manager
+- advanced shell commands

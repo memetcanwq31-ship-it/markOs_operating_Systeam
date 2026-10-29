@@ -15,10 +15,13 @@ boot.bin: boot.asm
 entry.o: entry.asm
 	$(AS) -f elf32 -o $@ $<
 
+interrupts.o: interrupts.asm
+	$(AS) -f elf32 -o $@ $<
+
 kernel.o: kernel.c
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-kernel.elf: entry.o kernel.o
+kernel.elf: entry.o interrupts.o kernel.o
 	$(LD) $(LDFLAGS) -o $@ $^
 
 kernel.bin: kernel.elf

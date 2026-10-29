@@ -17,7 +17,7 @@ start:
     mov si, msg_boot
     call print16
 
-    ; kernel'i diskten yükle: LBA sector 2 -> 0x1000
+    ; Load kernel sectors from disk: LBA sector 2 -> 0x1000
     mov ah, 0x02
     mov al, 16
     mov ch, 0x00
@@ -61,7 +61,7 @@ protected_mode:
     mov ss, ax
     mov esp, 0x90000
 
-    ; kernel'i 0x1000 adresinden 0x100000'e kopyala
+    ; Copy kernel from physical 0x1000 to 0x100000
     cld
     mov esi, 0x1000
     mov edi, 0x100000
@@ -74,7 +74,6 @@ boot_drive db 0
 msg_boot db "MarkOS 2026.0.1 bootloader OK...", 13, 10, 0
 msg_err db "Disk error!", 13, 10, 0
 
-; Global Descriptor Table
 align 4
 gdt_start:
     dq 0
