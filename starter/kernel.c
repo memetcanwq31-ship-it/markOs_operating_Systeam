@@ -48,7 +48,8 @@ static void print_string(const char *text) {
 void kmain(void) {
     clear_screen();
     print_string("========================================\n");
-    print_string("MarkOS Minimal Starter Kernel\n");
+    print_string("MarkOS 2026.0.1\n");
+    print_string("Live kernel bootstrap\n");
     print_string("Linux-free, Open Source, C + Assembly\n");
     print_string("Boot complete.\n");
     print_string("========================================\n");

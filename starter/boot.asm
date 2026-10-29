@@ -1,4 +1,4 @@
-; MarkOS starter bootloader
+; MarkOS 2026.0.1 bootloader
 ; 16-bit MBR boot sector
 
 [org 0x7c00]
@@ -45,7 +45,7 @@ print16:
 .done:
     ret
 
-_disk_error:
+disk_error:
     mov si, msg_err
     call print16
     hlt
@@ -71,7 +71,7 @@ protected_mode:
     jmp 0x100000
 
 boot_drive db 0
-msg_boot db "MarkOS starter bootloader OK...", 13, 10, 0
+msg_boot db "MarkOS 2026.0.1 bootloader OK...", 13, 10, 0
 msg_err db "Disk error!", 13, 10, 0
 
 ; Global Descriptor Table
