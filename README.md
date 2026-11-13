@@ -1,6 +1,6 @@
-# MarkOS TR
+# MarkOS Türkiye 
 
-MarkOS TR, Linux bağımlılığı olmayan, tamamen açık kaynak, özgür ve bağımsız bir işletim sistemi ekosistemidir.
+MarkOS , Linux bağımlılığı olmayan, tamamen açık kaynak, özgür ve bağımsız bir işletim sistemi ekosistemidir.
 
 Amaç:
 - Windows/Pardus benzeri kullanıcı deneyimi
