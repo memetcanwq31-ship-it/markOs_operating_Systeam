@@ -21,7 +21,10 @@ interrupts.o: interrupts.asm
 kernel.o: kernel.c
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-kernel.elf: entry.o interrupts.o kernel.o
+kernel/memory.o: kernel/memory.c kernel/memory.h
+	$(CC) $(CFLAGS) -I. -I./kernel -c -o $@ $<
+
+kernel.elf: entry.o interrupts.o kernel.o kernel/memory.o
 	$(LD) $(LDFLAGS) -o $@ $^
 
 kernel.bin: kernel.elf
@@ -38,4 +41,4 @@ test: os.img
 	python3 ../tools/validate_markos_image.py os.img
 
 clean:
-	rm -f *.bin *.o *.elf os.img
+	rm -f *.bin *.o *.elf os.img kernel/*.o

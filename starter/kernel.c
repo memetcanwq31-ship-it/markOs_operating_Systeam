@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include "kernel/memory.h"
 
 #define VGA_WIDTH 80
 #define VGA_HEIGHT 25
@@ -19,6 +20,38 @@ static int shell_len = 0;
 
 extern void gdt_flush(uint32_t ptr);
 extern void load_idt(uint32_t ptr);
+extern void isr0(void);
+extern void isr1(void);
+extern void isr2(void);
+extern void isr3(void);
+extern void isr4(void);
+extern void isr5(void);
+extern void isr6(void);
+extern void isr7(void);
+extern void isr8(void);
+extern void isr9(void);
+extern void isr10(void);
+extern void isr11(void);
+extern void isr12(void);
+extern void isr13(void);
+extern void isr14(void);
+extern void isr15(void);
+extern void isr16(void);
+extern void isr17(void);
+extern void isr18(void);
+extern void isr19(void);
+extern void isr20(void);
+extern void isr21(void);
+extern void isr22(void);
+extern void isr23(void);
+extern void isr24(void);
+extern void isr25(void);
+extern void isr26(void);
+extern void isr27(void);
+extern void isr28(void);
+extern void isr29(void);
+extern void isr30(void);
+extern void isr31(void);
 extern void irq0(void);
 extern void irq1(void);
 extern void irq2(void);
@@ -101,7 +134,15 @@ static void print_string(const char *text) {
             cursor_x = 0;
             cursor_y++;
             if (cursor_y >= VGA_HEIGHT) {
-                cursor_y = 0;
+                for (int y = 1; y < VGA_HEIGHT; y++) {
+                    for (int x = 0; x < VGA_WIDTH; x++) {
+                        video[(y - 1) * VGA_WIDTH + x] = video[y * VGA_WIDTH + x];
+                    }
+                }
+                for (int x = 0; x < VGA_WIDTH; x++) {
+                    put_char(x, VGA_HEIGHT - 1, ' ', 0x0F);
+                }
+                cursor_y = VGA_HEIGHT - 1;
             }
         } else {
             if (cursor_x >= VGA_WIDTH) {
@@ -156,6 +197,39 @@ static void idt_init(void) {
         idt_entries[i].base_hi = 0;
     }
 
+    set_idt_gate(idt_entries, 0x00, (uint32_t)isr0, 0x8E);
+    set_idt_gate(idt_entries, 0x01, (uint32_t)isr1, 0x8E);
+    set_idt_gate(idt_entries, 0x02, (uint32_t)isr2, 0x8E);
+    set_idt_gate(idt_entries, 0x03, (uint32_t)isr3, 0x8E);
+    set_idt_gate(idt_entries, 0x04, (uint32_t)isr4, 0x8E);
+    set_idt_gate(idt_entries, 0x05, (uint32_t)isr5, 0x8E);
+    set_idt_gate(idt_entries, 0x06, (uint32_t)isr6, 0x8E);
+    set_idt_gate(idt_entries, 0x07, (uint32_t)isr7, 0x8E);
+    set_idt_gate(idt_entries, 0x08, (uint32_t)isr8, 0x8E);
+    set_idt_gate(idt_entries, 0x09, (uint32_t)isr9, 0x8E);
+    set_idt_gate(idt_entries, 0x0A, (uint32_t)isr10, 0x8E);
+    set_idt_gate(idt_entries, 0x0B, (uint32_t)isr11, 0x8E);
+    set_idt_gate(idt_entries, 0x0C, (uint32_t)isr12, 0x8E);
+    set_idt_gate(idt_entries, 0x0D, (uint32_t)isr13, 0x8E);
+    set_idt_gate(idt_entries, 0x0E, (uint32_t)isr14, 0x8E);
+    set_idt_gate(idt_entries, 0x0F, (uint32_t)isr15, 0x8E);
+    set_idt_gate(idt_entries, 0x10, (uint32_t)isr16, 0x8E);
+    set_idt_gate(idt_entries, 0x11, (uint32_t)isr17, 0x8E);
+    set_idt_gate(idt_entries, 0x12, (uint32_t)isr18, 0x8E);
+    set_idt_gate(idt_entries, 0x13, (uint32_t)isr19, 0x8E);
+    set_idt_gate(idt_entries, 0x14, (uint32_t)isr20, 0x8E);
+    set_idt_gate(idt_entries, 0x15, (uint32_t)isr21, 0x8E);
+    set_idt_gate(idt_entries, 0x16, (uint32_t)isr22, 0x8E);
+    set_idt_gate(idt_entries, 0x17, (uint32_t)isr23, 0x8E);
+    set_idt_gate(idt_entries, 0x18, (uint32_t)isr24, 0x8E);
+    set_idt_gate(idt_entries, 0x19, (uint32_t)isr25, 0x8E);
+    set_idt_gate(idt_entries, 0x1A, (uint32_t)isr26, 0x8E);
+    set_idt_gate(idt_entries, 0x1B, (uint32_t)isr27, 0x8E);
+    set_idt_gate(idt_entries, 0x1C, (uint32_t)isr28, 0x8E);
+    set_idt_gate(idt_entries, 0x1D, (uint32_t)isr29, 0x8E);
+    set_idt_gate(idt_entries, 0x1E, (uint32_t)isr30, 0x8E);
+    set_idt_gate(idt_entries, 0x1F, (uint32_t)isr31, 0x8E);
+
     set_idt_gate(idt_entries, 0x20, (uint32_t)irq0, 0x8E);
     set_idt_gate(idt_entries, 0x21, (uint32_t)irq1, 0x8E);
     set_idt_gate(idt_entries, 0x22, (uint32_t)irq2, 0x8E);
@@ -201,6 +275,17 @@ static void shell_clear(void) {
     print_string("MarkOS shell ready\n");
 }
 
+static void reboot(void) {
+    outb(KBD_STATUS_PORT, 0xFE);
+}
+
+static void halt(void) {
+    __asm__ volatile("cli");
+    for (;;) {
+        __asm__ volatile("hlt");
+    }
+}
+
 static int strcmp(const char *a, const char *b) {
     while (*a && *b && *a == *b) {
         a++;
@@ -221,7 +306,7 @@ static void shell_exec(char *cmd) {
     if (cmd[0] == '\0') return;
 
     if (strcmp(cmd, "help") == 0) {
-        print_string("Commands: help | info | clear | echo | ls | reboot\n");
+        print_string("Commands: help | info | clear | echo | ls | reboot | halt\n");
     } else if (strcmp(cmd, "info") == 0) {
         print_string("MarkOS 2026.0.3\nLinux-free Open Source OS\n");
     } else if (strcmp(cmd, "clear") == 0) {
@@ -230,6 +315,10 @@ static void shell_exec(char *cmd) {
         print_string("boot  kernel  tools  pkg  docs  shell\n");
     } else if (strcmp(cmd, "reboot") == 0) {
         print_string("Reboot requested\n");
+        reboot();
+    } else if (strcmp(cmd, "halt") == 0) {
+        print_string("System halted\n");
+        halt();
     } else if (strncmp(cmd, "echo ", 5) == 0) {
         print_string(cmd + 5);
         print_string("\n");
@@ -279,7 +368,13 @@ static void keyboard_handler(uint8_t scan_code) {
     if (ch == '\b') {
         if (shell_len > 0) {
             shell_len--;
-            print_string("\b ");
+            if (cursor_x > 0) {
+                cursor_x--;
+            } else if (cursor_y > 0) {
+                cursor_y--;
+                cursor_x = VGA_WIDTH - 1;
+            }
+            put_char(cursor_x, cursor_y, ' ', 0x0A);
         }
         return;
     }
@@ -311,6 +406,22 @@ void irq_handler(uint32_t irq) {
     outb(PIC1_COMMAND, 0x20);
 }
 
+void exception_handler(uint32_t exception) {
+    clear_screen();
+    video[0] = (uint16_t)('!' | (0x4F << 8));
+    print_string("MARKOS SECURITY HALT\n");
+    print_string("Unhandled CPU exception: ");
+
+    char hex[] = "0x00";
+    static const char digits[] = "0123456789ABCDEF";
+    hex[2] = digits[(exception >> 4) & 0x0F];
+    hex[3] = digits[exception & 0x0F];
+    print_string(hex);
+    print_string("\nSystem state preserved; reboot required.\n");
+
+    halt();
+}
+
 void kmain(void) {
     clear_screen();
     print_string("========================================\n");
@@ -322,12 +433,14 @@ void kmain(void) {
     idt_init();
     pic_remap();
     keyboard_init();
+    memory_init();
     __asm__ volatile("sti");
 
     print_string("[OK] GDT initialized\n");
     print_string("[OK] IDT initialized\n");
     print_string("[OK] PIC remapped\n");
     print_string("[OK] Keyboard ready\n\n");
+    print_string("[OK] Physical memory manager ready\n");
 
     shell_clear();
     shell_prompt();
