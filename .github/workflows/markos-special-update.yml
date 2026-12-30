@@ -1,0 +1,43 @@
+name: MarkOS special update reminder
+
+on:
+  schedule:
+    - cron: "0 9 31 3 *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  open-special-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open the 31 March 2027 update issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh issue list --repo "$GITHUB_REPOSITORY" --search "MarkOS Özel Üst Seviye Güncellemesi — 31 Mart 2027" --json title --jq 'length' | grep -qv '^0$'; then
+            echo "Special update issue already exists"
+            exit 0
+          fi
+          cat > /tmp/markos-special-update.md <<'EOF'
+          # MarkOS Özel Üst Seviye Güncellemesi
+
+          Bu issue otomatik olarak 31 Mart 2027 özel güncelleme başlangıcını işaretler.
+
+          ## İlk görevler
+
+          - [ ] Mevcut prototip dosya yığını yeni mimariye göre hedefli olarak ayır
+          - [ ] Eski taslakları yalnızca kabul edilmiş değişikliklerle kaldır
+          - [ ] Temiz build ve imaj doğrulamasını yeniden kur
+          - [ ] QEMU boot kabul testini otomatikleştir
+          - [ ] Masaüstü mimarisini ve kullanıcı oturumunu tasarla
+          - [ ] Paket sistemi için imzalı güncelleme ve geri alma kapısını kur
+          - [ ] Varsayılan güvenlik ve izin sınırlarını belgele
+
+          Detay: `docs/markos-2027-special-update.md`
+          EOF
+          gh issue create \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "MarkOS Özel Üst Seviye Güncellemesi — 31 Mart 2027" \
+            --body-file /tmp/markos-special-update.md
