@@ -63,6 +63,11 @@ struct idt_ptr {
     uint32_t base;
 } __attribute__((packed));
 
+static struct gdt_entry gdt_entries[3];
+static struct gdt_ptr gdt_pointer;
+static struct idt_entry idt_entries[IDT_ENTRIES];
+static struct idt_ptr idt_pointer;
+
 static void outb(uint16_t port, uint8_t value) {
     __asm__ volatile("outb %0, %1" : : "a"(value), "Nd"(port));
 }
@@ -124,17 +129,14 @@ static void set_gdt_entry(struct gdt_entry *entry, uint32_t base, uint32_t limit
 }
 
 static void gdt_init(void) {
-    struct gdt_entry gdt[3];
-    struct gdt_ptr gp;
+    set_gdt_entry(&gdt_entries[0], 0, 0, 0, 0);
+    set_gdt_entry(&gdt_entries[1], 0, 0xFFFFFFFF, 0x9A, 0xCF);
+    set_gdt_entry(&gdt_entries[2], 0, 0xFFFFFFFF, 0x92, 0xCF);
 
-    set_gdt_entry(&gdt[0], 0, 0, 0, 0);
-    set_gdt_entry(&gdt[1], 0, 0xFFFFFFFF, 0x9A, 0xCF);
-    set_gdt_entry(&gdt[2], 0, 0xFFFFFFFF, 0x92, 0xCF);
+    gdt_pointer.limit = (uint16_t)(sizeof(gdt_entries) - 1);
+    gdt_pointer.base = (uint32_t)&gdt_entries;
 
-    gp.limit = (uint16_t)(sizeof(gdt) - 1);
-    gp.base = (uint32_t)&gdt;
-
-    gdt_flush((uint32_t)&gp);
+    gdt_flush((uint32_t)&gdt_pointer);
 }
 
 static void set_idt_gate(struct idt_entry *idt, uint8_t num, uint32_t base, uint8_t flags) {
@@ -146,37 +148,34 @@ static void set_idt_gate(struct idt_entry *idt, uint8_t num, uint32_t base, uint
 }
 
 static void idt_init(void) {
-    struct idt_entry idt[IDT_ENTRIES];
-    struct idt_ptr idtp;
-
     for (int i = 0; i < IDT_ENTRIES; i++) {
-        idt[i].base_lo = 0;
-        idt[i].sel = 0;
-        idt[i].always0 = 0;
-        idt[i].flags = 0;
-        idt[i].base_hi = 0;
+        idt_entries[i].base_lo = 0;
+        idt_entries[i].sel = 0;
+        idt_entries[i].always0 = 0;
+        idt_entries[i].flags = 0;
+        idt_entries[i].base_hi = 0;
     }
 
-    set_idt_gate(idt, 0x20, (uint32_t)irq0, 0x8E);
-    set_idt_gate(idt, 0x21, (uint32_t)irq1, 0x8E);
-    set_idt_gate(idt, 0x22, (uint32_t)irq2, 0x8E);
-    set_idt_gate(idt, 0x23, (uint32_t)irq3, 0x8E);
-    set_idt_gate(idt, 0x24, (uint32_t)irq4, 0x8E);
-    set_idt_gate(idt, 0x25, (uint32_t)irq5, 0x8E);
-    set_idt_gate(idt, 0x26, (uint32_t)irq6, 0x8E);
-    set_idt_gate(idt, 0x27, (uint32_t)irq7, 0x8E);
-    set_idt_gate(idt, 0x28, (uint32_t)irq8, 0x8E);
-    set_idt_gate(idt, 0x29, (uint32_t)irq9, 0x8E);
-    set_idt_gate(idt, 0x2A, (uint32_t)irq10, 0x8E);
-    set_idt_gate(idt, 0x2B, (uint32_t)irq11, 0x8E);
-    set_idt_gate(idt, 0x2C, (uint32_t)irq12, 0x8E);
-    set_idt_gate(idt, 0x2D, (uint32_t)irq13, 0x8E);
-    set_idt_gate(idt, 0x2E, (uint32_t)irq14, 0x8E);
-    set_idt_gate(idt, 0x2F, (uint32_t)irq15, 0x8E);
+    set_idt_gate(idt_entries, 0x20, (uint32_t)irq0, 0x8E);
+    set_idt_gate(idt_entries, 0x21, (uint32_t)irq1, 0x8E);
+    set_idt_gate(idt_entries, 0x22, (uint32_t)irq2, 0x8E);
+    set_idt_gate(idt_entries, 0x23, (uint32_t)irq3, 0x8E);
+    set_idt_gate(idt_entries, 0x24, (uint32_t)irq4, 0x8E);
+    set_idt_gate(idt_entries, 0x25, (uint32_t)irq5, 0x8E);
+    set_idt_gate(idt_entries, 0x26, (uint32_t)irq6, 0x8E);
+    set_idt_gate(idt_entries, 0x27, (uint32_t)irq7, 0x8E);
+    set_idt_gate(idt_entries, 0x28, (uint32_t)irq8, 0x8E);
+    set_idt_gate(idt_entries, 0x29, (uint32_t)irq9, 0x8E);
+    set_idt_gate(idt_entries, 0x2A, (uint32_t)irq10, 0x8E);
+    set_idt_gate(idt_entries, 0x2B, (uint32_t)irq11, 0x8E);
+    set_idt_gate(idt_entries, 0x2C, (uint32_t)irq12, 0x8E);
+    set_idt_gate(idt_entries, 0x2D, (uint32_t)irq13, 0x8E);
+    set_idt_gate(idt_entries, 0x2E, (uint32_t)irq14, 0x8E);
+    set_idt_gate(idt_entries, 0x2F, (uint32_t)irq15, 0x8E);
 
-    idtp.limit = sizeof(struct idt_entry) * IDT_ENTRIES - 1;
-    idtp.base = (uint32_t)idt;
-    load_idt((uint32_t)&idtp);
+    idt_pointer.limit = sizeof(struct idt_entry) * IDT_ENTRIES - 1;
+    idt_pointer.base = (uint32_t)idt_entries;
+    load_idt((uint32_t)&idt_pointer);
 }
 
 static void pic_remap(void) {
@@ -224,7 +223,7 @@ static void shell_exec(char *cmd) {
     if (strcmp(cmd, "help") == 0) {
         print_string("Commands: help | info | clear | echo | ls | reboot\n");
     } else if (strcmp(cmd, "info") == 0) {
-        print_string("MarkOS 2026.0.1\nLinux-free Open Source OS\n");
+        print_string("MarkOS 2026.0.3\nLinux-free Open Source OS\n");
     } else if (strcmp(cmd, "clear") == 0) {
         shell_clear();
     } else if (strcmp(cmd, "ls") == 0) {
@@ -291,6 +290,9 @@ static void keyboard_handler(uint8_t scan_code) {
     }
 
     if (ch != 0) {
+        if (shell_len >= (int)(sizeof(shell_buffer) - 1)) {
+            return;
+        }
         shell_buffer[shell_len++] = ch;
         put_char(cursor_x, cursor_y, ch, 0x0A);
         cursor_x++;
@@ -312,7 +314,7 @@ void irq_handler(uint32_t irq) {
 void kmain(void) {
     clear_screen();
     print_string("========================================\n");
-    print_string("   MarkOS 2026.0.1\n");
+    print_string("   MarkOS 2026.0.3\n");
     print_string("   Linux-free, Open Source OS\n");
     print_string("========================================\n\n");
 

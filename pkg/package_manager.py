@@ -93,12 +93,12 @@ def build_parser():
 
     list_cmd = sub.add_parser("list", help="List packages available in the repo")
     list_cmd.add_argument("--repo", required=True)
-    list_cmd.add_argument("--tag", default="v2026.0.1")
+    list_cmd.add_argument("--tag", default="v2026.0.3")
     list_cmd.set_defaults(func=cmd_list)
 
     install_cmd = sub.add_parser("install", help="Install a .pkg package")
     install_cmd.add_argument("--repo", required=True)
-    install_cmd.add_argument("--tag", default="v2026.0.1")
+    install_cmd.add_argument("--tag", default="v2026.0.3")
     install_cmd.add_argument("--asset", required=True)
     install_cmd.add_argument("--root", default="./rootfs")
     install_cmd.add_argument("--sha256")

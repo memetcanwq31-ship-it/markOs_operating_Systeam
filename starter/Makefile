@@ -5,7 +5,7 @@ OBJCOPY = objcopy
 QEMU = qemu-system-i386
 
 CFLAGS = -m32 -ffreestanding -fno-pie -fno-stack-protector -O2 -Wall -Wextra -I. -Winvalid-pch
-LDFLAGS = -m elf_i386 -T linker.ld -nostdlib -nodefaultlibs
+LDFLAGS = -m elf_i386 -T linker.ld -nostdlib
 
 all: os.img
 
@@ -33,6 +33,9 @@ os.img: boot.bin kernel.bin
 
 run: os.img
 	$(QEMU) -drive format=raw,file=os.img
+
+test: os.img
+	python3 ../tools/validate_markos_image.py os.img
 
 clean:
 	rm -f *.bin *.o *.elf os.img

@@ -1,4 +1,4 @@
-# MarkOS 2026.0.1 Başlangıç Düzeyi Canlı Çekirdek
+# MarkOS 2026.0.3 Başlangıç Düzeyi Canlı Çekirdek
 
 Bu belge, MarkOS’un canlı geliştirme başlangıç aşamasını açıklar.
 

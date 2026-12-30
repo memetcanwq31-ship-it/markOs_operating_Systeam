@@ -1,4 +1,4 @@
-; MarkOS 2026.0.1 bootloader
+; MarkOS 2026.0.3 bootloader
 ; 16-bit MBR boot sector
 
 [org 0x7c00]
@@ -19,7 +19,7 @@ start:
 
     ; load kernel from disk to 0x1000
     mov ah, 0x02
-    mov al, 16
+    mov al, 64
     mov ch, 0x00
     mov cl, 0x02
     mov dh, 0x00
@@ -65,13 +65,13 @@ protected_mode:
     cld
     mov esi, 0x1000
     mov edi, 0x100000
-    mov ecx, 8192
+    mov ecx, 32768
     rep movsb
 
     jmp 0x100000
 
 boot_drive db 0
-msg_boot db "MarkOS 2026.0.1 bootloader OK...", 13, 10, 0
+msg_boot db "MarkOS 2026.0.3 bootloader OK...", 13, 10, 0
 msg_err db "Disk error!", 13, 10, 0
 
 align 4

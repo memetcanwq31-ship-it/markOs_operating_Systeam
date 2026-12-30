@@ -14,7 +14,7 @@ int main(void) {
         if (strcmp(buffer, "help") == 0) {
             printf("help info clear ls pkg\n");
         } else if (strcmp(buffer, "info") == 0) {
-            printf("MarkOS 2026.0.1 userland\n");
+            printf("MarkOS 2026.0.3 userland\n");
         } else if (strcmp(buffer, "clear") == 0) {
             printf("\033[2J\033[H");
         } else if (strcmp(buffer, "exit") == 0) {

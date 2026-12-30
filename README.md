@@ -60,8 +60,8 @@ Paket sisteminin temel özellikleri:
 
 ```bash
 cd pkg
-python3 package_manager.py list --repo memetcanwq31-ship-it/markOs_operating_Systeam --tag v2026.0.1
-python3 package_manager.py install --repo memetcanwq31-ship-it/markOs_operating_Systeam --tag v2026.0.1 --asset markos-core.pkg --root ./rootfs
+python3 package_manager.py list --repo memetcanwq31-ship-it/markOs_operating_Systeam --tag v2026.0.3
+python3 package_manager.py install --repo memetcanwq31-ship-it/markOs_operating_Systeam --tag v2026.0.3 --asset markos-core.pkg --root ./rootfs
 python3 package_manager.py verify --manifest ./manifest.json --signature ./manifest.sign --key ./repo_key.pem
 ```
 

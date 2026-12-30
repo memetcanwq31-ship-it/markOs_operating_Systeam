@@ -63,12 +63,6 @@ irq_common:
     mov gs, ax
     popa
     add esp, 8
-    mov al, 0x20
-    out 0x20, al
-    cmp byte [esp+4], 8
-    jl .done
-    out 0xA0, al
-.done:
     iret
 
 gdt_flush:

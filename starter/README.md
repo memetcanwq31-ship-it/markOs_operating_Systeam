@@ -1,4 +1,4 @@
-# MarkOS 2026.0.1
+# MarkOS 2026.0.3
 
 MarkOS, Linux bağımlılığı olmayan, açık kaynak ve kullanıcı odaklı bir işletim sistemi prototipidir. Bu sürüm, gerçek ve kullanılabilir bir çekirdek tabanı, kullanıcı etkileşimi, paket yönetimi ve GitHub tabanlı repo akışı için hazır hale getirilmiştir.
 

@@ -1,4 +1,4 @@
-MarkOS 2026.0.1 package manager
+MarkOS 2026.0.3 package manager
 
 Bu bölüm, GitHub tabanlı paket indirme ve kurulumu için başlangıç düzeyinde bir arayüz sunar.
 

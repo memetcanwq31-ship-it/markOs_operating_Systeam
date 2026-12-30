@@ -1,0 +1,19 @@
+name: MarkOS 2026.0.3 build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  starter-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y nasm gcc-multilib
+      - name: Build and validate starter image
+        run: |
+          cd starter
+          make clean
+          make test

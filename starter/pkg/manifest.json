@@ -1,13 +1,13 @@
 {
   "name": "markos-demo-tool",
-  "version": "2026.0.1",
+  "version": "2026.0.3",
   "description": "MarkOS demo package downloaded from GitHub",
   "arch": "x86_64",
   "source": {
     "type": "github-release",
     "owner": "memetcanwq31-ship-it",
     "repo": "markOs_operating_Systeam",
-    "tag": "v2026.0.1",
+    "tag": "v2026.0.3",
     "asset": "markos-demo-tool.tar.gz"
   },
   "install": {
